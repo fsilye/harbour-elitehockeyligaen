@@ -1,0 +1,4 @@
+rpm-build/
+*.rpm
+*.tar.gz
+.DS_Store

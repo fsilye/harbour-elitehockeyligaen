@@ -1,0 +1,29 @@
+name: Build RPM
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: sailfishos/platform-sdk-aarch64:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build aarch64 RPM
+        run: |
+          cd $GITHUB_WORKSPACE
+          mb2 -t SailfishOS-5.1.0.11-aarch64 build-rpm -o rpm-build
+      - name: Upload RPM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: harbour-elitehockeyligaen-aarch64-rpm
+          path: rpm-build/RPMS/aarch64/*.rpm
+      - name: Create release with RPM (on tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: rpm-build/RPMS/aarch64/*.rpm

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Elitehockeyligaen
+Icon=harbour-elitehockeyligaen
+Exec=harbour-elitehockeyligaen
+X-Nemo-Application-Type=silica-qt5
+X-Nemo-Single-Instance=yes
+
+[X-Sailjail]
+Permissions=Internet
+OrganizationName=io.github.frankps
+ApplicationName=Elitehockeyligaen

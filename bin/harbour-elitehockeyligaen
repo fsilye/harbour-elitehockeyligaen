@@ -1,0 +1,4 @@
+#!/bin/sh
+# Launcher for the QML-only Silica app: sailfish-qml loads
+# /usr/share/harbour-elitehockeyligaen/qml/harbour-elitehockeyligaen.qml
+exec /usr/bin/sailfish-qml harbour-elitehockeyligaen "$@"
