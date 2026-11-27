@@ -50,7 +50,7 @@ Page {
                         width: (parent.width - 4 * Theme.paddingSmall) / 5
                         text: modelData
                         enabled: page.tab !== index
-                        highlighted: page.tab === index
+                        opacity: page.tab === index ? 0.5 : 1.0
                         onClicked: {
                             page.tab = index
                             page.updateModel()
